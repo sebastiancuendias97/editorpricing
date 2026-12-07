@@ -29,10 +29,11 @@
       return '<option value="' + o.id + '"' + (o.id === sel ? ' selected' : '') + '>' + label(o) + '</option>';
     }).join('');
   }
+  function ct(s) { var m = s.match(/^(\d)\.\s*(.*)$/); return '<p class="card-title">' + (m ? '<span class="n">' + m[1] + '</span>' + m[2] : s) + '</p>'; }
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 
-  root.innerHTML =
-    '<section class="card"><p class="card-title">' + T.card_setup + '</p>' +
+  root.innerHTML = '<div class="tool-grid"><div class="tool-main">' +
+    '<section class="card">' + ct(T.card_setup) + '' +
     '<div class="vtype" role="radiogroup" aria-label="' + T.vtype + '">' +
     '<button type="button" role="radio" data-v="reel"><b>' + T.v_reel + '</b><small>' + T.v_reel_sub + '</small></button>' +
     '<button type="button" role="radio" data-v="yt"><b>' + T.v_yt + '</b><small>' + T.v_yt_sub + '</small></button></div>' +
@@ -42,11 +43,11 @@
     '<label>' + T.currency + '<select id="q-cur"></select></label>' +
     '<label>' + T.level + '<select id="q-l">' + opt(P.editor_levels, st.l, function (o) { return o[L]; }) + '</select></label>' +
     '</div><p class="calc-desc" id="q-cd"></p></section>' +
-    '<section class="card" id="q-tech"><p class="card-title">' + T.card_tech + '</p><div class="calc-list" id="q-list"></div></section>' +
-    '<section class="card" id="q-yt"><p class="card-title">' + T.card_yt + '</p>' +
+    '<section class="card" id="q-tech">' + ct(T.card_tech) + '<div class="calc-list" id="q-list"></div></section>' +
+    '<section class="card" id="q-yt">' + ct(T.card_yt) + '' +
     '<label class="yt-min">' + T.minutes + '<input type="number" id="q-ytm" min="1" value="' + st.ytm + '"></label>' +
     '<p class="yt-lbl">' + T.yt_level + '</p><div class="yt-levels" id="q-ytl"></div></section>' +
-    '<section class="card"><p class="card-title">' + T.card_result + '</p>' +
+    '</div><aside class="tool-side" id="q-res"><section class="card">' + ct(T.card_result) + '' +
     '<div class="calc-row calc-rev"><span></span><label for="q-r">' + T.revisions + '</label>' +
     '<input type="number" id="q-r" min="1" value="' + st.r + '"><span class="price"></span><span class="sub" id="q-rs"></span></div>' +
     '<div class="calc-tot"><div><small>' + T.total + '</small><b id="q-tot"></b></div>' +
@@ -56,7 +57,8 @@
     '<label class="calc-msg">' + T.message + '<textarea id="q-txt" readonly></textarea></label>' +
     '<div class="calc-btns"><button id="q-cp" type="button">' + T.copy_msg + '</button>' +
     '<button id="q-ln" type="button">' + T.copy_link + '</button><span id="q-ok"></span></div>' +
-    '<p class="calc-disclaimer">' + T.disclaimer + '</p></section>';
+    '<p class="calc-disclaimer">' + T.disclaimer + '</p></section></aside></div>' +
+    '<div id="q-bar"><div><small>' + T.total + '</small><b id="q-bt"></b></div><button type="button" id="q-go">' + T.see_quote + '</button></div>';
 
   var list = document.getElementById('q-list');
   var head = '<div class="calc-row calc-head"><span></span><span>' + T.technique + '</span><span>' + T.qty + '</span><span>' + T.price + '</span><span>' + T.subtotal + '</span></div>';
@@ -100,7 +102,9 @@
     document.getElementById('q-rs').textContent = extra ? money(rv) : T.included;
     sum += rv;
     if (extra) lines.push('- ' + T.extra_rev + ' x' + extra + ': ' + money(rv));
-    document.getElementById('q-tot').textContent = money(sum);
+    var te = document.getElementById('q-tot'), tv = money(sum);
+    if (te.textContent !== tv) { te.textContent = tv; te.classList.remove('bump'); void te.offsetWidth; te.classList.add('bump'); }
+    document.getElementById('q-bt').textContent = tv;
 
     var bIn = document.getElementById('q-b'), b = +bIn.value || 0, cur = curNow();
     var bUsd = b / P.fx_per_usd[cur], df = document.getElementById('q-df'), dl = document.getElementById('q-dl'), nt = document.getElementById('q-note');
@@ -168,5 +172,7 @@
   document.getElementById('q-b').addEventListener('input', calc);
   document.getElementById('q-cp').addEventListener('click', function () { copy(document.getElementById('q-txt').value); });
   document.getElementById('q-ln').addEventListener('click', function () { copy(link()); });
+  document.getElementById('q-go').addEventListener('click', function () { document.getElementById('q-res').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { document.getElementById('q-bar').classList.toggle('hide', es[0].isIntersecting); }).observe(document.getElementById('q-res'));
   calc();
 })();
