@@ -74,7 +74,9 @@
   },
   "card_setup": "1. Setup",
   "card_tech": "2. Techniques",
-  "card_result": "3. Result"
+  "card_result": "3. Result",
+  "currency": "Currency",
+  "usd": "US dollars (USD)"
  },
  "faq": [
   [

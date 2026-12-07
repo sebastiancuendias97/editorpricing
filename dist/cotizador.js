@@ -4,24 +4,17 @@
   if (!root || !P || !T) return;
 
   var mk = {}; P.markets.forEach(function (m) { mk[m.id] = m; });
-  var st = { c: 'B', l: 'mid', m: guessMarket(), r: 1, on: {}, q: {} };
+  var st = { c: 'B', l: 'mid', m: L === 'en' ? 'US' : 'AR', cur: 'USD', r: 1, on: {}, q: {} };
   P.techniques.forEach(function (t) { st.on[t.id] = !!t.default_on; st.q[t.id] = 1; });
   readUrl();
 
-  function guessMarket() {
-    var nav = (navigator.language || '').toUpperCase(), reg = nav.split('-')[1];
-    if (reg && mk[reg]) return reg;
-    if (L === 'en') return 'US';
-    if (nav.indexOf('DE') === 0) return 'DE';
-    if (nav.indexOf('PT') === 0) return 'BR';
-    return 'AR';
-  }
   function readUrl() {
     var s = new URLSearchParams(location.search);
     if (!s.get('t')) return;
     if (s.get('c')) st.c = s.get('c');
     if (s.get('l')) st.l = s.get('l');
     if (s.get('m') && mk[s.get('m')]) st.m = s.get('m');
+    if (s.get('cur') === 'local') st.cur = 'local';
     if (s.get('r')) st.r = Math.max(1, +s.get('r') || 1);
     if (s.get('b')) st.b = +s.get('b') || 0;
     Object.keys(st.on).forEach(function (k) { st.on[k] = false; });
@@ -41,6 +34,7 @@
     '<section class="card"><p class="card-title">' + T.card_setup + '</p><div class="calc-ctl">' +
     '<label>' + T.country + '<select id="q-m">' + opt(P.markets, st.m, function (o) { return T.markets[o.id]; }) + '</select></label>' +
     '<label>' + T.client + '<select id="q-c">' + opt(P.client_types, st.c, function (o) { return o[L].name; }) + '</select></label>' +
+    '<label>' + T.currency + '<select id="q-cur"></select></label>' +
     '<label>' + T.level + '<select id="q-l">' + opt(P.editor_levels, st.l, function (o) { return o[L]; }) + '</select></label>' +
     '</div><p class="calc-desc" id="q-cd"></p></section>' +
     '<section class="card"><p class="card-title">' + T.card_tech + '</p><div class="calc-list" id="q-list"></div>' +
@@ -67,8 +61,8 @@
   if (st.b) document.getElementById('q-b').value = st.b;
 
   function money(usd) {
-    var cur = mk[st.m].currency, v = usd * P.fx_per_usd[cur];
-    var loc = L === 'en' ? 'en-US' : (st.m === 'BR' ? 'pt-BR' : (st.m === 'DE' ? 'de-DE' : 'es-' + st.m));
+    var cur = curNow(), v = usd * P.fx_per_usd[cur];
+    var loc = L === 'en' ? 'en-US' : (cur === 'USD' ? 'es-AR' : (st.m === 'BR' ? 'pt-BR' : (st.m === 'DE' ? 'de-DE' : 'es-' + st.m)));
     try { return new Intl.NumberFormat(loc, { style: 'currency', currency: cur, maximumFractionDigits: 0 }).format(v); }
     catch (e) { return cur + ' ' + Math.round(v); }
   }
@@ -91,7 +85,7 @@
     if (extra) lines.push('- ' + T.extra_rev + ' x' + extra + ': ' + money(rv));
     document.getElementById('q-tot').textContent = money(sum);
 
-    var bIn = document.getElementById('q-b'), b = +bIn.value || 0, cur = mk[st.m].currency;
+    var bIn = document.getElementById('q-b'), b = +bIn.value || 0, cur = curNow();
     var bUsd = b / P.fx_per_usd[cur], df = document.getElementById('q-df'), dl = document.getElementById('q-dl'), nt = document.getElementById('q-note');
     if (!b) { df.textContent = '-'; df.className = ''; dl.textContent = T.diff; nt.textContent = T.hint_budget; nt.className = 'calc-note'; }
     else if (bUsd >= sum) { dl.textContent = T.left; df.textContent = money(bUsd - sum); df.className = 'ok'; nt.textContent = T.fits; nt.className = 'calc-note ok'; }
@@ -104,6 +98,7 @@
   function link() {
     var t = P.techniques.filter(function (x) { return st.on[x.id]; }).map(function (x) { return x.id + (x.per_unit ? ':' + st.q[x.id] : ''); }).join(',');
     var s = new URLSearchParams({ m: st.m, c: st.c, l: st.l, r: st.r, t: t });
+    if (st.cur === 'local') s.set('cur', 'local');
     var b = +document.getElementById('q-b').value; if (b) s.set('b', b);
     return location.origin + location.pathname + '?' + s.toString();
   }
@@ -129,9 +124,21 @@
     });
   }
   list.addEventListener('change', function (e) { if (e.target.type === 'checkbox') { setOn(e.target.closest('[data-id]').getAttribute('data-id'), e.target.checked); calc(); } });
-  [['q-m', 'm'], ['q-c', 'c'], ['q-l', 'l']].forEach(function (p) {
-    document.getElementById(p[0]).addEventListener('change', function (e) { st[p[1]] = e.target.value; calc(); });
+  [['q-m', 'm'], ['q-c', 'c'], ['q-l', 'l'], ['q-cur', 'cur']].forEach(function (p) {
+    document.getElementById(p[0]).addEventListener('change', function (e) { st[p[1]] = e.target.value; if (p[1] === 'm') curOpts(); calc(); });
   });
+  function curNow() { return st.cur === 'local' ? mk[st.m].currency : 'USD'; }
+  function curOpts() {
+    var lc = mk[st.m].currency, sel = document.getElementById('q-cur');
+    if (lc === 'USD') st.cur = 'USD';
+    sel.innerHTML = '<option value="USD">' + T.usd + '</option>' + (lc !== 'USD' ? '<option value="local"' + (st.cur === 'local' ? ' selected' : '') + '>' + lc + '</option>' : '');
+  }
+  curOpts();
+  if (!new URLSearchParams(location.search).get('m')) {
+    fetch('/api/geo').then(function (r) { return r.json(); }).then(function (g) {
+      if (g.country && mk[g.country] && g.country !== st.m) { st.m = g.country; document.getElementById('q-m').value = st.m; curOpts(); calc(); }
+    }).catch(function () {});
+  }
   document.getElementById('q-r').addEventListener('input', function (e) { st.r = Math.max(1, +e.target.value || 1); calc(); });
   document.getElementById('q-b').addEventListener('input', calc);
   document.getElementById('q-cp').addEventListener('click', function () { copy(document.getElementById('q-txt').value); });

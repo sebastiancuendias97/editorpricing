@@ -25,7 +25,7 @@ button{font:inherit;padding:9px 16px;border-radius:10px;border:1px solid var(--l
 button:hover{border-color:var(--muted)}
 .lang{padding:6px 8px;font-size:14px}
 .theme{padding:6px 8px;line-height:0;display:inline-flex}
-.calc-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.calc-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
 .calc-ctl label,.calc-msg{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
 .calc-desc{font-size:14px;color:var(--muted);margin:12px 0 0;padding:10px 12px;background:var(--bg);border-radius:10px}
 .calc-row{display:grid;grid-template-columns:22px minmax(0,1fr) 64px 76px 76px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
