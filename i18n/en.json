@@ -65,9 +65,7 @@
   "msg_link": "See and adjust the quote:",
   "disclaimer": "Reference prices for a vertical reel up to 1 minute. Every editor sets their own rate.",
   "markets": {
-   "AR": "Argentina",
-   "MX": "Mexico",
-   "BR": "Brazil",
+   "LATAM": "Latin America",
    "ES": "Spain",
    "DE": "Germany",
    "US": "United States"

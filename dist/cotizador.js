@@ -4,7 +4,7 @@
   if (!root || !P || !T) return;
 
   var mk = {}; P.markets.forEach(function (m) { mk[m.id] = m; });
-  var st = { c: 'B', l: 'mid', m: L === 'en' ? 'US' : 'AR', cur: 'USD', r: 1, on: {}, q: {} };
+  var st = { c: 'B', l: 'mid', m: L === 'en' ? 'US' : 'LATAM', cur: 'USD', r: 1, on: {}, q: {} };
   P.techniques.forEach(function (t) { st.on[t.id] = !!t.default_on; st.q[t.id] = 1; });
   readUrl();
 
@@ -136,7 +136,8 @@
   curOpts();
   if (!new URLSearchParams(location.search).get('m')) {
     fetch('/api/geo').then(function (r) { return r.json(); }).then(function (g) {
-      if (g.country && mk[g.country] && g.country !== st.m) { st.m = g.country; document.getElementById('q-m').value = st.m; curOpts(); calc(); }
+      var id = mk[g.country] ? g.country : (mk.LATAM.countries.indexOf(g.country) > -1 ? 'LATAM' : '');
+      if (id && id !== st.m) { st.m = id; document.getElementById('q-m').value = st.m; curOpts(); calc(); }
     }).catch(function () {});
   }
   document.getElementById('q-r').addEventListener('input', function (e) { st.r = Math.max(1, +e.target.value || 1); calc(); });

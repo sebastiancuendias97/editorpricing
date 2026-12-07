@@ -65,9 +65,7 @@
   "msg_link": "Ver y ajustar la cotización:",
   "disclaimer": "Precios orientativos para un reel vertical de hasta 1 minuto. Cada editor fija su propia tarifa.",
   "markets": {
-   "AR": "Argentina",
-   "MX": "México",
-   "BR": "Brasil",
+   "LATAM": "Latinoamérica",
    "ES": "España",
    "DE": "Alemania",
    "US": "Estados Unidos"

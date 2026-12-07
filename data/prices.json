@@ -65,26 +65,34 @@
   "markets_note": "Multiplicador = salario anual de editor de video del país / base Argentina (~USD 8.500), redondeado hacia abajo en los mercados caros. Tipos de cambio aproximados dic-2026: 1 EUR = 1,15 USD; 1 USD = 18,5 MXN; 1 USD = 5,4 BRL. Revisar cada 6 meses.",
   "markets": [
     {
-      "id": "AR",
+      "id": "LATAM",
       "multiplier": 1.0,
       "currency": "USD",
       "lang": "es",
       "default": true,
-      "source": "Base: tarifario propio; plane.com (remoto ~USD 10.675/año); avisos Indeed AR"
-    },
-    {
-      "id": "MX",
-      "multiplier": 1.1,
-      "currency": "MXN",
-      "lang": "es",
-      "source": "Jooble MX: MXN 14.335/mes"
-    },
-    {
-      "id": "BR",
-      "multiplier": 0.8,
-      "currency": "BRL",
-      "lang": "pt",
-      "source": "Portal Salário (CAGED): R$ 3.135/mes; Jooble BR: R$ 2.445/mes"
+      "countries": [
+        "AR",
+        "BO",
+        "BR",
+        "CL",
+        "CO",
+        "CR",
+        "CU",
+        "DO",
+        "EC",
+        "GT",
+        "HN",
+        "MX",
+        "NI",
+        "PA",
+        "PE",
+        "PR",
+        "PY",
+        "SV",
+        "UY",
+        "VE"
+      ],
+      "source": "Base: tarifario propio. Referencias: Base: tarifario propio; plane.com (remoto ~USD 10.675/año); avisos Indeed AR; Jooble MX: MXN 14.335/mes; Portal Salário (CAGED): R$ 3.135/mes; Jooble BR: R$ 2.445/mes"
     },
     {
       "id": "ES",
