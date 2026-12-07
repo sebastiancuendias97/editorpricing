@@ -2,7 +2,7 @@
 """Generates the static site in dist/ from config.json + i18n/*.json.
 Each language lives at /<lang>/..., every page links its translations with hreflang,
 and the sitemap, robots.txt, ads.txt and 404 page are written automatically."""
-import json, shutil
+import json, shutil, hashlib
 from pathlib import Path
 from html import escape
 
@@ -69,7 +69,7 @@ def page(lang, key):
 {alternates(key)}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v={VER}">
 {adsense_head()}
 {faq_ld}
 <script>try{{var th=localStorage.getItem('theme');if(th)document.documentElement.dataset.theme=th}}catch(e){{}}
@@ -86,6 +86,7 @@ function toggleTheme(){{var d=document.documentElement,c=d.dataset.theme||(match
 """
 
 
+VER = hashlib.md5((ROOT / "static" / "style.css").read_bytes() + (ROOT / "static" / "cotizador.js").read_bytes()).hexdigest()[:8]
 PRICES = json.loads((ROOT / "data" / "prices.json").read_text(encoding="utf-8"))
 
 
@@ -96,7 +97,7 @@ def tool_html(lang, body):
     data = json.dumps(PRICES, ensure_ascii=False, separators=(",", ":"))
     txt = json.dumps(langs[lang]["calc"], ensure_ascii=False, separators=(",", ":"))
     return body.replace('<div id="tool"></div>', '<div id="tool"><noscript>JavaScript</noscript></div>'
-                        f'<script>window.PRICES={data};window.TXT={txt};</script><script src="/cotizador.js" defer></script>')
+                        f'<script>window.PRICES={data};window.TXT={txt};</script><script src="/cotizador.js?v={VER}" defer></script>')
 
 
 def write(path, text):
@@ -115,11 +116,11 @@ def build():
     links = "".join(f'<li><a href="{url(l, "home")}" hreflang="{l}">{escape(langs[l]["lang_name"])}</a></li>' for l in langs)
     write(DIST / "index.html", f"""<!doctype html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(cfg['site_name'])}</title>
-<link rel="canonical" href="{BASE}/">{alternates('home')}<link rel="stylesheet" href="/style.css"></head>
+<link rel="canonical" href="{BASE}/">{alternates('home')}<link rel="stylesheet" href="/style.css?v={VER}"></head>
 <body><main><h1>{escape(cfg['site_name'])}</h1><ul>{links}</ul></main>
 <script>var l=(navigator.language||'').slice(0,2);var ok={json.dumps(list(langs))};
 if(ok.indexOf(l)>-1&&!sessionStorage.getItem('stay'))location.replace('/'+l+'/');</script></body></html>""")
-    write(DIST / "404.html", f'<!doctype html><meta charset="utf-8"><title>404</title><link rel="stylesheet" href="/style.css">'
+    write(DIST / "404.html", f'<!doctype html><meta charset="utf-8"><title>404</title><link rel="stylesheet" href="/style.css?v={VER}">'
           f'<main><h1>404</h1><p><a href="/">{escape(cfg["site_name"])}</a></p></main>')
     # Sitemap with hreflang alternates
     entries = []
