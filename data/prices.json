@@ -131,8 +131,8 @@
       "price": 3,
       "per_unit": false,
       "default_on": true,
-      "es": "Zoom in / zoom out",
-      "en": "Zoom in / zoom out"
+      "es": "Zoom in / out y transiciones",
+      "en": "Zoom in / out and transitions"
     },
     {
       "id": "subs_simple",
