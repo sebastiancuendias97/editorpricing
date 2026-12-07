@@ -1,0 +1,110 @@
+{
+ "lang_name": "Español",
+ "nav_home": "Inicio",
+ "nav_about": "Quiénes somos",
+ "nav_contact": "Ideas y sugerencias",
+ "nav_privacy": "Privacidad",
+ "nav_terms": "Términos",
+ "footer_note": "Herramientas gratis hechas por un editor de video.",
+ "pages": {
+  "home": {
+   "slug": "",
+   "title": "Cotizador de edición de video: cuánto cobrar por un reel | {site}",
+   "description": "Calculá cuánto cuesta editar un reel según las técnicas que necesitás (subtítulos, zoom, rotoscopia, motion graphics), el tipo de cliente y el país. Gratis.",
+   "body": "<h1>Cotizador de edición de video</h1>\n<p class=\"lead\">Elegí las técnicas que necesita tu reel y mirá cuánto cuesta. Para clientes que quieren saber cuánto pagar y editores que quieren mandar una cotización clara.</p>\n<div id=\"tool\"></div>\n<section class=\"card\"><h2>Cómo usarlo</h2><ol class=\"steps\"><li>Elegí país, tipo de cliente y nivel del editor.</li><li>Activá las técnicas que querés.</li><li>Poné tu presupuesto y ajustá hasta que entre.</li><li>Copiá el mensaje o el enlace y mandalo.</li></ol></section>\n<div class=\"ad-slot ad-inline\"></div>\n<section class=\"card\"><h2>Preguntas frecuentes</h2><details><summary>¿Cuánto cobrar por editar un reel?</summary><p>Un reel básico de hasta 1 minuto (cortes, zoom y subtítulos simples) parte de unos 13 USD en Latinoamérica para un editor intermedio. Cada técnica extra suma.</p></details><details><summary>¿Qué es cliente A, B y C?</summary><p><b>A:</b> empresa de más de 20 empleados (+25%). <b>B:</b> negocio con equipo o creador que vive de su contenido (precio base). <b>C:</b> profesional o persona que trabaja sola, como una odontóloga con su consultorio, un coach o una ONG (−35%).</p></details><details><summary>¿Por qué el precio cambia según el país?</summary><p>Tomamos como referencia el salario de un editor de video en cada país frente a Latinoamérica. Por eso el mismo reel cuesta más en España, Alemania o Estados Unidos.</p></details><details><summary>¿Cuántas revisiones incluye?</summary><p>La primera va incluida. Cada revisión extra se cobra aparte. Conviene acordarlo antes de empezar.</p></details><details><summary>¿Los precios son fijos?</summary><p>No. Tomalos como referencia: están armados por un editor de video con su propia tarifa y datos públicos de salarios. Cada editor fija su precio final.</p></details><details><summary>¿Cómo cobrar mejor?</summary><p>Pedí el 50% por adelantado, dejá por escrito cuántas revisiones incluye, cobrá un 30% más si es urgente (menos de 24 horas) y entregá con marca de agua hasta que te paguen.</p></details></section>"
+  },
+  "about": {
+   "slug": "quienes-somos",
+   "title": "Quiénes somos – {site}",
+   "description": "Quién hace {site}: un editor de video que armó el cotizador con su propia tarifa.",
+   "body": "<h1>Quiénes somos</h1>\n<section class=\"card\"><p>Soy <b>{author}</b>, editor de video. Hace 4 años que edito reels para marcas, agencias y profesionales. Armé este cotizador porque cada cliente me preguntaba cuánto salía un video y no había una referencia clara.</p>\n<p>Podés ver mi trabajo en Instagram: <a href=\"https://www.instagram.com/chebi.edita/\" target=\"_blank\" rel=\"noopener\">@chebi.edita</a></p></section>\n<section class=\"card\"><h2>De dónde salen los precios</h2><p>Los precios base salen de mi propia tarifa, comparada con una encuesta a 140 editores de video de habla hispana (Busco Editor, 2025). Los ajustes por país se calculan con datos públicos de salarios de editores en cada mercado.</p><p>Y esto recién empieza: cada editor que nos manda su opinión o sus precios en <a href=\"/es/ideas/\">Ideas y sugerencias</a> nos ayuda a acercarnos a un precio estándar armado entre toda la comunidad.</p></section>\n<section class=\"card\"><h2>Gratis</h2><p>El cotizador es gratis, sin registro y sin publicidad.</p></section>"
+  },
+  "contact": {
+   "slug": "ideas",
+   "title": "Ideas y sugerencias – {site}",
+   "description": "Mandanos ideas, técnicas que faltan o propuestas para mejorar el cotizador de edición de video.",
+   "body": "<h1>Ideas y sugerencias</h1><p class=\"lead\">¿Falta una técnica, un precio te parece raro o se te ocurre algo para mejorar la página? Contámelo. Leo todo.</p><form id=\"fb\" class=\"card\" novalidate>\n<label>¿Sobre qué es?<select name=\"type\"><option value=\"idea\">Idea para mejorar la página</option><option value=\"tecnica\">Falta una técnica</option><option value=\"precio\">Un precio no me cierra</option><option value=\"error\">Encontré un error</option><option value=\"otro\">Otro</option></select></label>\n<label>Tu mensaje<textarea name=\"message\" maxlength=\"2000\" required placeholder=\"Contame tu idea\"></textarea></label>\n<label>Tu email (opcional, solo si querés respuesta)<input type=\"email\" name=\"email\" maxlength=\"200\" placeholder=\"nombre@ejemplo.com\"></label>\n<input type=\"text\" name=\"website\" tabindex=\"-1\" autocomplete=\"off\" class=\"hp\" aria-hidden=\"true\">\n<button type=\"submit\" class=\"primary\">Enviar</button><p id=\"fb-st\" class=\"calc-note\" role=\"status\"></p></form>\n<script>document.getElementById('fb').addEventListener('submit',function(e){e.preventDefault();var f=e.target,st=document.getElementById('fb-st'),m=f.message.value.trim();\nif(m.length<5){st.textContent='Escribí tu mensaje antes de enviar.';st.className='calc-note bad';return}\nst.textContent='Enviando…';st.className='calc-note';\nfetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:f.type.value,message:m,email:f.email.value.trim(),website:f.website.value,lang:document.documentElement.lang,page:document.referrer})})\n.then(function(r){if(!r.ok)throw 0;f.reset();st.textContent='¡Gracias! Recibí tu mensaje.';st.className='calc-note ok'}).catch(function(){st.textContent='No se pudo enviar. Probá de nuevo en un rato.';st.className='calc-note bad'})});</script>"
+  },
+  "privacy": {
+   "slug": "privacidad",
+   "title": "Política de privacidad – {site}",
+   "description": "Cómo maneja {site} los datos, las cookies y la publicidad.",
+   "body": "<h1>Política de privacidad</h1><p>Última actualización: {updated}</p><h2>Qué datos recopilamos</h2><p>Las herramientas funcionan en tu navegador. No pedimos tu nombre ni creamos cuentas. Si enviás un voto, comentario o sugerencia, guardamos solo lo que escribiste y la fecha, sin datos que te identifiquen.</p><h2>Cookies</h2><p>No usamos cookies publicitarias ni de seguimiento. Tu navegador solo guarda si elegiste modo claro u oscuro.</p><h2>Estadísticas</h2><p>Contamos eventos de uso anónimos (por ejemplo, qué opciones de una herramienta se usan) para mejorarlas. Estos eventos no contienen datos personales.</p><h2>Tus derechos</h2><p>Podés pedirnos que borremos cualquier cosa que hayas enviado desde <a href=\"/es/ideas/\">Ideas y sugerencias</a> o por Instagram en <a href=\"https://www.instagram.com/chebi.edita/\">@chebi.edita</a>.</p>"
+  },
+  "terms": {
+   "slug": "terminos",
+   "title": "Términos de uso – {site}",
+   "description": "Términos de uso de {site}.",
+   "body": "<h1>Términos de uso</h1><p>Última actualización: {updated}</p><p>Las herramientas de {site} son gratis y sirven como orientación. Los resultados son estimaciones basadas en datos públicos y pueden no ajustarse a tu caso exacto. Las decisiones que tomes con ellos son tu responsabilidad.</p><p>Podés enlazar cualquier página del sitio. No está permitido copiar las herramientas o su contenido para volver a publicarlos.</p><p>Podemos cambiar estos términos en cualquier momento; la fecha de arriba indica la última versión.</p>"
+  }
+ },
+ "calc": {
+  "country": "País",
+  "client": "Tipo de cliente",
+  "level": "Nivel del editor",
+  "technique": "Técnica",
+  "qty": "Cant.",
+  "price": "Precio",
+  "subtotal": "Subtotal",
+  "revisions": "Revisiones que esperás (la 1ª está incluida)",
+  "included": "Incluida",
+  "extra_rev": "Revisiones extra",
+  "total": "Total",
+  "budget": "Presupuesto del cliente",
+  "diff": "Diferencia",
+  "left": "Te sobra",
+  "missing": "Te falta",
+  "fits": "Entra en el presupuesto.",
+  "over": "Te pasás por {x}. Sacá alguna técnica o subí el presupuesto.",
+  "hint_budget": "Poné tu presupuesto para ver si te alcanza.",
+  "message": "Mensaje listo para mandar",
+  "copy_msg": "Copiar mensaje",
+  "copy_link": "Copiar enlace",
+  "copied": "Copiado",
+  "msg_intro": "Hola! Necesito editar un reel (hasta 1 minuto) con esto:",
+  "msg_link": "Ver y ajustar la cotización:",
+  "disclaimer": "Precios orientativos para un reel vertical de hasta 1 minuto. Cada editor fija su propia tarifa.",
+  "markets": {
+   "AR": "Argentina",
+   "MX": "México",
+   "BR": "Brasil",
+   "ES": "España",
+   "DE": "Alemania",
+   "US": "Estados Unidos"
+  },
+  "card_setup": "1. Configuración",
+  "card_tech": "2. Técnicas",
+  "card_result": "3. Resultado"
+ },
+ "faq": [
+  [
+   "¿Cuánto cobrar por editar un reel?",
+   "Un reel básico de hasta 1 minuto (cortes, zoom y subtítulos simples) parte de unos 13 USD en Latinoamérica para un editor intermedio. Cada técnica extra suma."
+  ],
+  [
+   "¿Qué es cliente A, B y C?",
+   "<b>A:</b> empresa de más de 20 empleados (+25%). <b>B:</b> negocio con equipo o creador que vive de su contenido (precio base). <b>C:</b> profesional o persona que trabaja sola, como una odontóloga con su consultorio, un coach o una ONG (−35%)."
+  ],
+  [
+   "¿Por qué el precio cambia según el país?",
+   "Tomamos como referencia el salario de un editor de video en cada país frente a Latinoamérica. Por eso el mismo reel cuesta más en España, Alemania o Estados Unidos."
+  ],
+  [
+   "¿Cuántas revisiones incluye?",
+   "La primera va incluida. Cada revisión extra se cobra aparte. Conviene acordarlo antes de empezar."
+  ],
+  [
+   "¿Los precios son fijos?",
+   "No. Tomalos como referencia: están armados por un editor de video con su propia tarifa y datos públicos de salarios. Cada editor fija su precio final."
+  ],
+  [
+   "¿Cómo cobrar mejor?",
+   "Pedí el 50% por adelantado, dejá por escrito cuántas revisiones incluye, cobrá un 30% más si es urgente (menos de 24 horas) y entregá con marca de agua hasta que te paguen."
+  ]
+ ],
+ "ui": {
+  "theme": "Cambiar modo claro/oscuro",
+  "lang": "Idioma",
+  "ad": "Publicidad"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "site_name": "EditorPricing",
+ "domain": "editorpricing.pages.dev",
+ "author": "Sebastián Cuendias",
+ "author_role_en": "Video editor",
+ "author_role_es": "Editor de video",
+ "contact_email": "hola@editorpricing.com",
+ "adsense_pub_id": "",
+ "languages": [
+  "en",
+  "es"
+ ],
+ "default_language": "en",
+ "updated": "2026-12-07",
+ "ads": false
+}

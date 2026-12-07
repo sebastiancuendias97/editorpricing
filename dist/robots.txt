@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://editorpricing.pages.dev/sitemap.xml

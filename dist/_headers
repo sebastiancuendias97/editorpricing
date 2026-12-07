@@ -1,0 +1,6 @@
+/style.css
+  Cache-Control: public, max-age=86400
+/cotizador.js
+  Cache-Control: public, max-age=86400
+/*
+  X-Content-Type-Options: nosniff

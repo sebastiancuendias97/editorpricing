@@ -1,0 +1,203 @@
+{
+  "currency": "USD",
+  "unit": "reel vertical de hasta 1 minuto",
+  "source": "Tarifario propio de Sebastián Cuendias (Chebi Edita), diciembre 2026. Precios orientativos.",
+  "client_types": [
+    {
+      "id": "A",
+      "multiplier": 1.25,
+      "es": {
+        "name": "A: empresa grande",
+        "desc": "Empresa de más de 20 empleados. Ej.: cadena de clínicas, marca nacional, agencia grande."
+      },
+      "en": {
+        "name": "A: large company",
+        "desc": "Company with more than 20 employees. E.g. clinic chain, national brand, large agency."
+      }
+    },
+    {
+      "id": "B",
+      "multiplier": 1.0,
+      "default": true,
+      "es": {
+        "name": "B: negocio o creador",
+        "desc": "Negocio con equipo, o creador que vive de su contenido. Ej.: clínica con varios profesionales, tienda online, influencer con sponsors."
+      },
+      "en": {
+        "name": "B: business or creator",
+        "desc": "Business with a team, or a creator who makes a living from content. E.g. multi-doctor clinic, online store, sponsored influencer."
+      }
+    },
+    {
+      "id": "C",
+      "multiplier": 0.65,
+      "es": {
+        "name": "C: profesional o particular",
+        "desc": "Profesional o persona que trabaja sola. Ej.: odontóloga con consultorio propio, coach, ONG, proyecto personal."
+      },
+      "en": {
+        "name": "C: solo professional or individual",
+        "desc": "Professional or person working alone. E.g. dentist with own practice, coach, nonprofit, personal project."
+      }
+    }
+  ],
+  "editor_levels": [
+    {
+      "id": "junior",
+      "multiplier": 0.7,
+      "es": "Principiante",
+      "en": "Beginner"
+    },
+    {
+      "id": "mid",
+      "multiplier": 1.0,
+      "default": true,
+      "es": "Intermedio",
+      "en": "Intermediate"
+    },
+    {
+      "id": "pro",
+      "multiplier": 1.5,
+      "es": "Pro",
+      "en": "Pro"
+    }
+  ],
+  "markets_note": "Multiplicador = salario anual de editor de video del país / base Argentina (~USD 8.500), redondeado hacia abajo en los mercados caros. Tipos de cambio aproximados dic-2026: 1 EUR = 1,15 USD; 1 USD = 18,5 MXN; 1 USD = 5,4 BRL. Revisar cada 6 meses.",
+  "markets": [
+    {
+      "id": "AR",
+      "multiplier": 1.0,
+      "currency": "USD",
+      "lang": "es",
+      "default": true,
+      "source": "Base: tarifario propio; plane.com (remoto ~USD 10.675/año); avisos Indeed AR"
+    },
+    {
+      "id": "MX",
+      "multiplier": 1.1,
+      "currency": "MXN",
+      "lang": "es",
+      "source": "Jooble MX: MXN 14.335/mes"
+    },
+    {
+      "id": "BR",
+      "multiplier": 0.8,
+      "currency": "BRL",
+      "lang": "pt",
+      "source": "Portal Salário (CAGED): R$ 3.135/mes; Jooble BR: R$ 2.445/mes"
+    },
+    {
+      "id": "ES",
+      "multiplier": 2.7,
+      "currency": "EUR",
+      "lang": "es",
+      "source": "Jooble ES: EUR 29.196/año; Payscale ES: EUR 20.168/año"
+    },
+    {
+      "id": "DE",
+      "multiplier": 4.0,
+      "currency": "EUR",
+      "lang": "de",
+      "source": "StepStone: EUR 38.600/año; Jooble DE: EUR 35.022; jobvector: EUR 45.039"
+    },
+    {
+      "id": "US",
+      "multiplier": 7.0,
+      "currency": "USD",
+      "lang": "en",
+      "source": "BLS mayo 2025: mediana USD 75.420/año"
+    }
+  ],
+  "techniques": [
+    {
+      "id": "base",
+      "price": 8,
+      "fixed": true,
+      "per_unit": false,
+      "default_on": true,
+      "es": "Base: cortes y armado del reel",
+      "en": "Base: cuts and assembly"
+    },
+    {
+      "id": "zoom",
+      "price": 3,
+      "per_unit": false,
+      "default_on": true,
+      "es": "Zoom in / zoom out",
+      "en": "Zoom in / zoom out"
+    },
+    {
+      "id": "subs_simple",
+      "price": 2,
+      "per_unit": false,
+      "es": "Subtítulos simples",
+      "en": "Simple captions",
+      "group": "subs"
+    },
+    {
+      "id": "subs_dynamic",
+      "price": 5,
+      "per_unit": false,
+      "es": "Subtítulos dinámicos",
+      "en": "Dynamic (animated) captions",
+      "group": "subs"
+    },
+    {
+      "id": "sound",
+      "price": 4,
+      "per_unit": false,
+      "es": "Efectos de sonido y diseño sonoro",
+      "en": "Sound effects and sound design"
+    },
+    {
+      "id": "color",
+      "price": 4,
+      "per_unit": false,
+      "es": "Corrección de color",
+      "en": "Color correction"
+    },
+    {
+      "id": "roto",
+      "price": 3,
+      "per_unit": true,
+      "unit_es": "escena",
+      "unit_en": "scene",
+      "es": "Rotoscopia (por escena)",
+      "en": "Rotoscoping (per scene)"
+    },
+    {
+      "id": "mg_simple",
+      "price": 2,
+      "per_unit": true,
+      "unit_es": "pieza",
+      "unit_en": "piece",
+      "es": "Motion graphic simple",
+      "en": "Simple motion graphic"
+    },
+    {
+      "id": "mg_complex",
+      "price": 10,
+      "per_unit": true,
+      "unit_es": "pieza",
+      "unit_en": "piece",
+      "es": "Motion graphic complejo",
+      "en": "Complex motion graphic"
+    }
+  ],
+  "revisions": {
+    "included": 1,
+    "extra_price": 2,
+    "applies_multipliers": false,
+    "es": "Revisiones: la primera incluida, cada revisión extra $2",
+    "en": "Revisions: first one included, each extra revision $2",
+    "applies_market": true
+  },
+  "formula_revisions": "revisiones extra = max(0, revisiones - 1) x 2 USD x multiplicador del país (no aplica tipo de cliente ni nivel)",
+  "formula": "total = suma(precio x cantidad de cada técnica activada) x multiplicador del tipo de cliente x multiplicador del nivel del editor",
+  "fx_per_usd": {
+    "USD": 1,
+    "EUR": 0.87,
+    "MXN": 18.5,
+    "BRL": 5.4
+  }
+}

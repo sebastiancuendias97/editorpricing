@@ -1,0 +1,110 @@
+{
+ "lang_name": "English",
+ "nav_home": "Home",
+ "nav_about": "About",
+ "nav_contact": "Feedback",
+ "nav_privacy": "Privacy",
+ "nav_terms": "Terms",
+ "footer_note": "Free tools made by a video editor.",
+ "pages": {
+  "home": {
+   "slug": "",
+   "title": "Video Editing Price Calculator: How Much to Charge for a Reel | {site}",
+   "description": "Work out what a reel edit costs based on the techniques you need (captions, zooms, rotoscoping, motion graphics), the client type and the country. Free.",
+   "body": "<h1>Video editing price calculator</h1>\n<p class=\"lead\">Pick the techniques your reel needs and see what it costs. For clients who want to know what to pay and editors who want to send a clear quote.</p>\n<div id=\"tool\"></div>\n<section class=\"card\"><h2>How to use it</h2><ol class=\"steps\"><li>Choose country, client type and editor level.</li><li>Turn on the techniques you want.</li><li>Enter your budget and adjust until it fits.</li><li>Copy the message or link and send it.</li></ol></section>\n<div class=\"ad-slot ad-inline\"></div>\n<section class=\"card\"><h2>FAQ</h2><details><summary>How much should I charge to edit a reel?</summary><p>In the US, a basic reel up to 1 minute (cuts, zooms and simple captions) starts around 90 USD for an intermediate editor. Each extra technique adds to it.</p></details><details><summary>What are client types A, B and C?</summary><p><b>A:</b> company with more than 20 employees (+25%). <b>B:</b> business with a team, or a creator who lives off content (base price). <b>C:</b> professional or individual working alone, like a dentist with her own practice, a coach or a nonprofit (−35%).</p></details><details><summary>Why does the price change by country?</summary><p>We use each country's video editor salary as the reference, so the same reel costs more in the US or Germany than in Latin America.</p></details><details><summary>How many revisions are included?</summary><p>The first one is included. Extra revisions are charged separately. Agree on this before you start.</p></details><details><summary>Are these prices fixed?</summary><p>No. Use them as a reference: they were built by a video editor from his own rates and public salary data. Every editor sets their final price.</p></details><details><summary>How can I get paid better?</summary><p>Ask for 50% upfront, put the included revisions in writing, charge 30% more for rush jobs (under 24 hours) and deliver with a watermark until you are paid.</p></details></section>"
+  },
+  "about": {
+   "slug": "about",
+   "title": "About – {site}",
+   "description": "Who makes {site}: a video editor who built the calculator from his own rates.",
+   "body": "<h1>About</h1>\n<section class=\"card\"><p>I'm <b>{author}</b>, a video editor. I've been editing reels for brands, agencies and professionals for 4 years. I built this calculator because every client asked me what a video costs and there was no clear reference.</p>\n<p>See my work on Instagram: <a href=\"https://www.instagram.com/chebi.edita/\" target=\"_blank\" rel=\"noopener\">@chebi.edita</a></p></section>\n<section class=\"card\"><h2>Where the prices come from</h2><p>Base prices come from my own rates, checked against a survey of 140 Spanish-speaking video editors (Busco Editor, 2025). Country adjustments use public salary data for editors in each market.</p><p>And this is just the start: every editor who shares feedback or their rates on the <a href=\"/en/feedback/\">Feedback</a> page helps us get closer to a standard price built by the whole community.</p></section>\n<section class=\"card\"><h2>Free</h2><p>The calculator is free, with no sign-up and no ads.</p></section>"
+  },
+  "contact": {
+   "slug": "feedback",
+   "title": "Feedback – {site}",
+   "description": "Send ideas, missing techniques or suggestions to improve the video editing price calculator.",
+   "body": "<h1>Feedback</h1><p class=\"lead\">Missing a technique, a price looks off, or have an idea to improve the site? Tell me. I read everything.</p><form id=\"fb\" class=\"card\" novalidate>\n<label>What is it about?<select name=\"type\"><option value=\"idea\">Idea to improve the site</option><option value=\"tecnica\">A technique is missing</option><option value=\"precio\">A price looks off</option><option value=\"error\">I found a bug</option><option value=\"otro\">Other</option></select></label>\n<label>Your message<textarea name=\"message\" maxlength=\"2000\" required placeholder=\"Tell me your idea\"></textarea></label>\n<label>Your email (optional, only if you want a reply)<input type=\"email\" name=\"email\" maxlength=\"200\" placeholder=\"nombre@ejemplo.com\"></label>\n<input type=\"text\" name=\"website\" tabindex=\"-1\" autocomplete=\"off\" class=\"hp\" aria-hidden=\"true\">\n<button type=\"submit\" class=\"primary\">Send</button><p id=\"fb-st\" class=\"calc-note\" role=\"status\"></p></form>\n<script>document.getElementById('fb').addEventListener('submit',function(e){e.preventDefault();var f=e.target,st=document.getElementById('fb-st'),m=f.message.value.trim();\nif(m.length<5){st.textContent='Write your message before sending.';st.className='calc-note bad';return}\nst.textContent='Sending…';st.className='calc-note';\nfetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:f.type.value,message:m,email:f.email.value.trim(),website:f.website.value,lang:document.documentElement.lang,page:document.referrer})})\n.then(function(r){if(!r.ok)throw 0;f.reset();st.textContent='Thanks! Message received.';st.className='calc-note ok'}).catch(function(){st.textContent='Couldn't send. Please try again later.';st.className='calc-note bad'})});</script>"
+  },
+  "privacy": {
+   "slug": "privacy",
+   "title": "Privacy policy – {site}",
+   "description": "How {site} handles data, cookies and ads.",
+   "body": "<h1>Privacy policy</h1><p>Last updated: {updated}</p><h2>What we collect</h2><p>The tools run in your browser. We do not ask for your name or create accounts. If you send a vote, comment or suggestion, we store only what you write and the date, without personal identifiers.</p><h2>Cookies</h2><p>We use no advertising or tracking cookies. Your browser only stores whether you chose light or dark mode.</p><h2>Analytics</h2><p>We count anonymous usage events (for example, which options of a tool are used) to improve the tools. These events contain no personal data.</p><h2>Your rights</h2><p>You can ask us to delete anything you sent through the <a href=\"/en/feedback/\">Feedback</a> page or on Instagram at <a href=\"https://www.instagram.com/chebi.edita/\">@chebi.edita</a>.</p>"
+  },
+  "terms": {
+   "slug": "terms",
+   "title": "Terms of use – {site}",
+   "description": "Terms of use of {site}.",
+   "body": "<h1>Terms of use</h1><p>Last updated: {updated}</p><p>The tools on {site} are free and provided for guidance only. Results are estimates based on public data and may not fit your exact situation. You are responsible for the decisions you make with them.</p><p>You may link to any page of this site. Copying the tools or their content to republish them is not allowed.</p><p>We may change these terms at any time; the date above shows the latest version.</p>"
+  }
+ },
+ "calc": {
+  "country": "Country",
+  "client": "Client type",
+  "level": "Editor level",
+  "technique": "Technique",
+  "qty": "Qty",
+  "price": "Price",
+  "subtotal": "Subtotal",
+  "revisions": "Revisions you expect (1st included)",
+  "included": "Included",
+  "extra_rev": "Extra revisions",
+  "total": "Total",
+  "budget": "Client budget",
+  "diff": "Difference",
+  "left": "Left over",
+  "missing": "Short by",
+  "fits": "Fits the budget.",
+  "over": "Over budget by {x}. Remove a technique or raise the budget.",
+  "hint_budget": "Enter your budget to see if it covers the edit.",
+  "message": "Ready-to-send message",
+  "copy_msg": "Copy message",
+  "copy_link": "Copy link",
+  "copied": "Copied",
+  "msg_intro": "Hi! I need a reel edited (up to 1 minute) with:",
+  "msg_link": "See and adjust the quote:",
+  "disclaimer": "Reference prices for a vertical reel up to 1 minute. Every editor sets their own rate.",
+  "markets": {
+   "AR": "Argentina",
+   "MX": "Mexico",
+   "BR": "Brazil",
+   "ES": "Spain",
+   "DE": "Germany",
+   "US": "United States"
+  },
+  "card_setup": "1. Setup",
+  "card_tech": "2. Techniques",
+  "card_result": "3. Result"
+ },
+ "faq": [
+  [
+   "How much should I charge to edit a reel?",
+   "In the US, a basic reel up to 1 minute (cuts, zooms and simple captions) starts around 90 USD for an intermediate editor. Each extra technique adds to it."
+  ],
+  [
+   "What are client types A, B and C?",
+   "<b>A:</b> company with more than 20 employees (+25%). <b>B:</b> business with a team, or a creator who lives off content (base price). <b>C:</b> professional or individual working alone, like a dentist with her own practice, a coach or a nonprofit (−35%)."
+  ],
+  [
+   "Why does the price change by country?",
+   "We use each country's video editor salary as the reference, so the same reel costs more in the US or Germany than in Latin America."
+  ],
+  [
+   "How many revisions are included?",
+   "The first one is included. Extra revisions are charged separately. Agree on this before you start."
+  ],
+  [
+   "Are these prices fixed?",
+   "No. Use them as a reference: they were built by a video editor from his own rates and public salary data. Every editor sets their final price."
+  ],
+  [
+   "How can I get paid better?",
+   "Ask for 50% upfront, put the included revisions in writing, charge 30% more for rush jobs (under 24 hours) and deliver with a watermark until you are paid."
+  ]
+ ],
+ "ui": {
+  "theme": "Toggle light/dark mode",
+  "lang": "Language",
+  "ad": "Advertisement"
+ }
+}
