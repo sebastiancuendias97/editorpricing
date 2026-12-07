@@ -207,5 +207,48 @@
     "EUR": 0.87,
     "MXN": 18.5,
     "BRL": 5.4
+  },
+  "youtube": {
+    "unit": "minuto de video final",
+    "source": "Encuesta Busco Editor 2025 (140 editores), precios mínimos por minuto de video horizontal",
+    "levels": [
+      {
+        "id": "basic",
+        "price": 4.7,
+        "es": {
+          "name": "Básica",
+          "desc": "Cortes, zooms y subtítulos."
+        },
+        "en": {
+          "name": "Basic",
+          "desc": "Cuts, zooms and captions."
+        }
+      },
+      {
+        "id": "mid",
+        "price": 7,
+        "default": true,
+        "es": {
+          "name": "Intermedia",
+          "desc": "Lo de la básica, más efectos y diseño sonoro."
+        },
+        "en": {
+          "name": "Intermediate",
+          "desc": "Everything in basic, plus effects and sound design."
+        }
+      },
+      {
+        "id": "adv",
+        "price": 12,
+        "es": {
+          "name": "Avanzada",
+          "desc": "Lo de la intermedia, más motion graphics, rotoscopia, corrección de color y 3D."
+        },
+        "en": {
+          "name": "Advanced",
+          "desc": "Everything in intermediate, plus motion graphics, rotoscoping, color correction and 3D."
+        }
+      }
+    ]
   }
 }

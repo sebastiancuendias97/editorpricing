@@ -4,13 +4,14 @@
   if (!root || !P || !T) return;
 
   var mk = {}; P.markets.forEach(function (m) { mk[m.id] = m; });
-  var st = { c: 'B', l: 'mid', m: L === 'en' ? 'US' : 'LATAM', cur: 'USD', r: 1, on: {}, q: {} };
+  var st = { v: 'reel', ytm: 10, yl: 'mid', c: 'B', l: 'mid', m: L === 'en' ? 'US' : 'LATAM', cur: 'USD', r: 1, on: {}, q: {} };
   P.techniques.forEach(function (t) { st.on[t.id] = !!t.default_on; st.q[t.id] = 1; });
   readUrl();
 
   function readUrl() {
     var s = new URLSearchParams(location.search);
-    if (!s.get('t')) return;
+    if (s.get('v') === 'yt') { st.v = 'yt'; st.ytm = Math.max(1, +s.get('min') || 10); if (s.get('yl')) st.yl = s.get('yl'); }
+    if (!s.get('t') && !s.get('v')) return;
     if (s.get('c')) st.c = s.get('c');
     if (s.get('l')) st.l = s.get('l');
     if (s.get('m') && mk[s.get('m')]) st.m = s.get('m');
@@ -18,7 +19,7 @@
     if (s.get('r')) st.r = Math.max(1, +s.get('r') || 1);
     if (s.get('b')) st.b = +s.get('b') || 0;
     Object.keys(st.on).forEach(function (k) { st.on[k] = false; });
-    s.get('t').split(',').forEach(function (x) {
+    (s.get('t') || '').split(',').forEach(function (x) {
       var p = x.split(':');
       if (p[0] in st.on) { st.on[p[0]] = true; st.q[p[0]] = Math.max(1, +p[1] || 1); }
     });
@@ -31,16 +32,24 @@
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 
   root.innerHTML =
-    '<section class="card"><p class="card-title">' + T.card_setup + '</p><div class="calc-ctl">' +
+    '<section class="card"><p class="card-title">' + T.card_setup + '</p>' +
+    '<div class="vtype" role="radiogroup" aria-label="' + T.vtype + '">' +
+    '<button type="button" role="radio" data-v="reel"><b>' + T.v_reel + '</b><small>' + T.v_reel_sub + '</small></button>' +
+    '<button type="button" role="radio" data-v="yt"><b>' + T.v_yt + '</b><small>' + T.v_yt_sub + '</small></button></div>' +
+    '<div class="calc-ctl">' +
     '<label>' + T.country + '<select id="q-m">' + opt(P.markets, st.m, function (o) { return T.markets[o.id]; }) + '</select></label>' +
     '<label>' + T.client + '<select id="q-c">' + opt(P.client_types, st.c, function (o) { return o[L].name; }) + '</select></label>' +
     '<label>' + T.currency + '<select id="q-cur"></select></label>' +
     '<label>' + T.level + '<select id="q-l">' + opt(P.editor_levels, st.l, function (o) { return o[L]; }) + '</select></label>' +
     '</div><p class="calc-desc" id="q-cd"></p></section>' +
-    '<section class="card"><p class="card-title">' + T.card_tech + '</p><div class="calc-list" id="q-list"></div>' +
+    '<section class="card" id="q-tech"><p class="card-title">' + T.card_tech + '</p><div class="calc-list" id="q-list"></div></section>' +
+    '<section class="card" id="q-yt"><p class="card-title">' + T.card_yt + '</p>' +
+    '<label class="yt-min">' + T.minutes + '<input type="number" id="q-ytm" min="1" value="' + st.ytm + '"></label>' +
+    '<p class="yt-lbl">' + T.yt_level + '</p><div class="yt-levels" id="q-ytl"></div></section>' +
+    '<section class="card"><p class="card-title">' + T.card_result + '</p>' +
     '<div class="calc-row calc-rev"><span></span><label for="q-r">' + T.revisions + '</label>' +
-    '<input type="number" id="q-r" min="1" value="' + st.r + '"><span class="price"></span><span class="sub" id="q-rs"></span></div></section>' +
-    '<section class="card"><p class="card-title">' + T.card_result + '</p><div class="calc-tot"><div><small>' + T.total + '</small><b id="q-tot"></b></div>' +
+    '<input type="number" id="q-r" min="1" value="' + st.r + '"><span class="price"></span><span class="sub" id="q-rs"></span></div>' +
+    '<div class="calc-tot"><div><small>' + T.total + '</small><b id="q-tot"></b></div>' +
     '<div><small>' + T.budget + '</small><input type="number" id="q-b" min="0" placeholder="0"></div>' +
     '<div><small id="q-dl">' + T.diff + '</small><b id="q-df">-</b></div></div>' +
     '<p class="calc-note" id="q-note"></p>' +
@@ -60,19 +69,27 @@
   }).join('');
   if (st.b) document.getElementById('q-b').value = st.b;
 
-  function money(usd) {
+  function money(usd, dec) {
     var cur = curNow(), v = usd * P.fx_per_usd[cur];
     var loc = L === 'en' ? 'en-US' : (cur === 'USD' ? 'es-AR' : (st.m === 'BR' ? 'pt-BR' : (st.m === 'DE' ? 'de-DE' : 'es-' + st.m)));
-    try { return new Intl.NumberFormat(loc, { style: 'currency', currency: cur, maximumFractionDigits: 0 }).format(v); }
+    try { return new Intl.NumberFormat(loc, { style: 'currency', currency: cur, minimumFractionDigits: 0, maximumFractionDigits: dec || 0 }).format(v); }
     catch (e) { return cur + ' ' + Math.round(v); }
   }
   function find(arr, id) { for (var i = 0; i < arr.length; i++) if (arr[i].id === id) return arr[i]; }
 
   function calc() {
     var cm = find(P.client_types, st.c).multiplier, lm = find(P.editor_levels, st.l).multiplier, mm = mk[st.m].multiplier;
-    var mult = cm * lm * mm, sum = 0, lines = [];
+    var mult = cm * lm * mm, sum = 0, lines = [], yt = st.v === 'yt';
+    document.getElementById('q-tech').hidden = yt; document.getElementById('q-yt').hidden = !yt;
+    [].forEach.call(document.querySelectorAll('.vtype button'), function (b) { var on = b.getAttribute('data-v') === st.v; b.classList.toggle('sel', on); b.setAttribute('aria-checked', on); });
+    if (yt) {
+      var lv = find(P.youtube.levels, st.yl), u = lv.price * mult;
+      P.youtube.levels.forEach(function (x) { var el = document.querySelector('[data-yl="' + x.id + '"]'); el.classList.toggle('sel', x.id === st.yl); el.querySelector('.yp').textContent = money(x.price * mult, 1) + ' ' + T.per_min; });
+      sum = u * st.ytm;
+      lines.push('- ' + T.yt_line.replace('{n}', st.ytm).replace('{lvl}', lv[L].name.toLowerCase()) + ' (' + lv[L].desc + '): ' + money(sum));
+    }
     document.getElementById('q-cd').textContent = find(P.client_types, st.c)[L].desc;
-    P.techniques.forEach(function (t) {
+    if (!yt) P.techniques.forEach(function (t) {
       var row = list.querySelector('[data-id="' + t.id + '"]'), unit = t.price * mult, v = unit * st.q[t.id];
       row.querySelector('.price').textContent = money(unit);
       row.querySelector('.stot').textContent = st.on[t.id] ? money(v) : '-';
@@ -91,7 +108,7 @@
     else if (bUsd >= sum) { dl.textContent = T.left; df.textContent = money(bUsd - sum); df.className = 'ok'; nt.textContent = T.fits; nt.className = 'calc-note ok'; }
     else { dl.textContent = T.missing; df.textContent = money(sum - bUsd); df.className = 'bad'; nt.textContent = T.over.replace('{x}', money(sum - bUsd)); nt.className = 'calc-note bad'; }
 
-    var msg = T.msg_intro + '\n' + lines.join('\n') + '\n\n' + T.client + ': ' + find(P.client_types, st.c)[L].name +
+    var msg = (yt ? T.msg_intro_yt : T.msg_intro) + '\n' + lines.join('\n') + '\n\n' + T.client + ': ' + find(P.client_types, st.c)[L].name +
       '\n' + T.total + ': ' + money(sum) + (b ? '\n' + T.budget + ': ' + money(bUsd) : '') + '\n\n' + T.msg_link + ' ' + link();
     document.getElementById('q-txt').value = msg;
   }
@@ -99,6 +116,7 @@
     var t = P.techniques.filter(function (x) { return st.on[x.id]; }).map(function (x) { return x.id + (x.per_unit ? ':' + st.q[x.id] : ''); }).join(',');
     var s = new URLSearchParams({ m: st.m, c: st.c, l: st.l, r: st.r, t: t });
     if (st.cur === 'local') s.set('cur', 'local');
+    if (st.v === 'yt') { s.set('v', 'yt'); s.set('min', st.ytm); s.set('yl', st.yl); s.delete('t'); }
     var b = +document.getElementById('q-b').value; if (b) s.set('b', b);
     return location.origin + location.pathname + '?' + s.toString();
   }
@@ -134,6 +152,12 @@
     sel.innerHTML = '<option value="USD">' + T.usd + '</option>' + (lc !== 'USD' ? '<option value="local"' + (st.cur === 'local' ? ' selected' : '') + '>' + lc + '</option>' : '');
   }
   curOpts();
+  document.getElementById('q-ytl').innerHTML = P.youtube.levels.map(function (x) {
+    return '<button type="button" class="yl" data-yl="' + x.id + '"><b>' + esc(x[L].name) + '</b><span class="yp"></span><small>' + esc(x[L].desc) + '</small></button>';
+  }).join('');
+  document.getElementById('q-ytl').addEventListener('click', function (e) { var b = e.target.closest('[data-yl]'); if (b) { st.yl = b.getAttribute('data-yl'); calc(); } });
+  document.querySelector('.vtype').addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (b) { st.v = b.getAttribute('data-v'); calc(); } });
+  document.getElementById('q-ytm').addEventListener('input', function (e) { st.ytm = Math.max(1, +e.target.value || 1); calc(); });
   if (!new URLSearchParams(location.search).get('m')) {
     fetch('/api/geo').then(function (r) { return r.json(); }).then(function (g) {
       var id = mk[g.country] ? g.country : (mk.LATAM.countries.indexOf(g.country) > -1 ? 'LATAM' : '');
