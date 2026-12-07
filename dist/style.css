@@ -113,3 +113,4 @@ footer nav{display:flex;gap:16px;flex-wrap:wrap}
 [hidden]{display:none!important}
 @media (max-width:560px){.card{padding:16px}.calc-row{grid-template-columns:44px minmax(0,1fr) 54px 66px}.calc-row>.price,.calc-head span:nth-child(4){display:none}.vtype{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.yt-note{margin:12px 0 0;padding:10px 12px;border-radius:12px;font-size:14px;background:color-mix(in srgb,var(--accent) 10%,transparent);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}

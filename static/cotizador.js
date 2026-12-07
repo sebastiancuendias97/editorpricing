@@ -46,7 +46,7 @@
     '<section class="card" id="q-tech">' + ct(T.card_tech) + '<div class="calc-list" id="q-list"></div></section>' +
     '<section class="card" id="q-yt">' + ct(T.card_yt) + '' +
     '<label class="yt-min">' + T.minutes + '<input type="number" id="q-ytm" min="1" value="' + st.ytm + '"></label>' +
-    '<p class="yt-lbl">' + T.yt_level + '</p><div class="yt-levels" id="q-ytl"></div></section>' +
+    '<p class="yt-lbl">' + T.yt_level + '</p><div class="yt-levels" id="q-ytl"></div><p class="yt-note">' + T.yt_min_note + '</p></section>' +
     '</div><aside class="tool-side" id="q-res"><section class="card">' + ct(T.card_result) + '' +
     '<div class="calc-row calc-rev"><span></span><label for="q-r">' + T.revisions + '</label>' +
     '<input type="number" id="q-r" min="1" value="' + st.r + '"><span class="price"></span><span class="sub" id="q-rs"></span></div>' +
@@ -86,9 +86,9 @@
     [].forEach.call(document.querySelectorAll('.vtype button'), function (b) { var on = b.getAttribute('data-v') === st.v; b.classList.toggle('sel', on); b.setAttribute('aria-checked', on); });
     if (yt) {
       var lv = find(P.youtube.levels, st.yl), u = lv.price * mult;
-      P.youtube.levels.forEach(function (x) { var el = document.querySelector('[data-yl="' + x.id + '"]'); el.classList.toggle('sel', x.id === st.yl); el.querySelector('.yp').textContent = money(x.price * mult, 1) + ' ' + T.per_min; });
+      P.youtube.levels.forEach(function (x) { var el = document.querySelector('[data-yl="' + x.id + '"]'); el.classList.toggle('sel', x.id === st.yl); el.querySelector('.yp').textContent = T.from + ' ' + money(x.price * mult, 1) + ' ' + T.per_min; });
       sum = u * st.ytm;
-      lines.push('- ' + T.yt_line.replace('{n}', st.ytm).replace('{lvl}', lv[L].name.toLowerCase()) + ' (' + lv[L].desc + '): ' + money(sum));
+      lines.push('- ' + T.yt_line.replace('{n}', st.ytm).replace('{lvl}', lv[L].name.toLowerCase()) + ' (' + lv[L].desc + '): ' + T.from + ' ' + money(sum));
     }
     document.getElementById('q-cd').textContent = find(P.client_types, st.c)[L].desc;
     if (!yt) P.techniques.forEach(function (t) {
