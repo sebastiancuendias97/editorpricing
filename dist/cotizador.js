@@ -174,5 +174,6 @@
   document.getElementById('q-ln').addEventListener('click', function () { copy(link()); });
   document.getElementById('q-go').addEventListener('click', function () { document.getElementById('q-res').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { document.getElementById('q-bar').classList.toggle('hide', es[0].isIntersecting); }).observe(document.getElementById('q-res'));
+  var how = document.querySelector('.howto'); if (how) document.getElementById('q-res').appendChild(how);
   calc();
 })();

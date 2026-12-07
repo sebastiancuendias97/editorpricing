@@ -29,7 +29,7 @@ button:hover{border-color:var(--muted)}button:active{transform:scale(.98)}
 .lang{padding:7px 10px;font-size:14px;border-radius:10px}
 .theme{padding:8px;line-height:0;display:inline-flex;border-radius:10px}
 .tool-grid{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:20px;align-items:start}
-.tool-side{position:sticky;top:16px}
+.tool-side{display:flex;flex-direction:column}
 @media (max-width:900px){.tool-grid{grid-template-columns:minmax(0,1fr)}.tool-side{position:static}}
 .vtype{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
 .vtype button,.yl{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--card2)}
