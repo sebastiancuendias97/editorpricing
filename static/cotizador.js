@@ -33,7 +33,7 @@
   function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
 
   root.innerHTML = '<div class="tool-grid"><div class="tool-main">' +
-    '<section class="card ga-a">' + ct(T.card_setup) + '' +
+    '<section class="card">' + ct(T.card_setup) + '' +
     '<div class="vtype" role="radiogroup" aria-label="' + T.vtype + '">' +
     '<button type="button" role="radio" data-v="reel"><b>' + T.v_reel + '</b><small>' + T.v_reel_sub + '</small></button>' +
     '<button type="button" role="radio" data-v="yt"><b>' + T.v_yt + '</b><small>' + T.v_yt_sub + '</small></button></div>' +
@@ -42,19 +42,19 @@
     '<label>' + T.client + '<select id="q-c">' + opt(P.client_types, st.c, function (o) { return o[L].name; }) + '</select></label>' +
     '<label>' + T.currency + '<select id="q-cur"></select></label>' +
     '<label>' + T.level + '<select id="q-l">' + opt(P.editor_levels, st.l, function (o) { return o[L]; }) + '</select></label>' +
-    '<label><span>' + T.revisions + ' <span class="hint" id="q-rs"></span></span><input type="number" id="q-r" min="1" value="' + st.r + '"></label>' +
-    '<label>' + T.budget + '<input type="number" id="q-b" min="0" placeholder="0"></label>' +
     '</div><p class="calc-desc" id="q-cd"></p></section>' +
-    '<section class="card ga-c" id="q-tech">' + ct(T.card_tech) + '<div class="calc-list" id="q-list"></div></section>' +
-    '<section class="card ga-c" id="q-yt">' + ct(T.card_yt) + '' +
+    '<section class="card" id="q-tech">' + ct(T.card_tech) + '<div class="calc-list" id="q-list"></div></section>' +
+    '<section class="card" id="q-yt">' + ct(T.card_yt) + '' +
     '<label class="yt-min">' + T.minutes + '<input type="number" id="q-ytm" min="1" value="' + st.ytm + '"></label>' +
     '<p class="yt-lbl">' + T.yt_level + '</p><div class="yt-levels" id="q-ytl"></div></section>' +
-    '</div><aside class="tool-side" id="q-res"><section class="card ga-b">' + ct(T.card_result) + '' +
+    '</div><aside class="tool-side" id="q-res"><section class="card">' + ct(T.card_result) + '' +
+    '<div class="calc-row calc-rev"><span></span><label for="q-r">' + T.revisions + '</label>' +
+    '<input type="number" id="q-r" min="1" value="' + st.r + '"><span class="price"></span><span class="sub" id="q-rs"></span></div>' +
     '<div class="calc-tot"><div><small>' + T.total + '</small><b id="q-tot"></b></div>' +
-    
+    '<div><small>' + T.budget + '</small><input type="number" id="q-b" min="0" placeholder="0"></div>' +
     '<div><small id="q-dl">' + T.diff + '</small><b id="q-df">-</b></div></div>' +
     '<p class="calc-note" id="q-note"></p>' +
-    '<details class="calc-msg"><summary>' + T.message + '</summary><textarea id="q-txt" readonly></textarea></details>' +
+    '<label class="calc-msg">' + T.message + '<textarea id="q-txt" readonly></textarea></label>' +
     '<div class="calc-btns"><button id="q-cp" type="button">' + T.copy_msg + '</button>' +
     '<button id="q-ln" type="button">' + T.copy_link + '</button><span id="q-ok"></span></div>' +
     '<p class="calc-disclaimer">' + T.disclaimer + '</p></section></aside></div>' +
@@ -174,6 +174,5 @@
   document.getElementById('q-ln').addEventListener('click', function () { copy(link()); });
   document.getElementById('q-go').addEventListener('click', function () { document.getElementById('q-res').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { document.getElementById('q-bar').classList.toggle('hide', es[0].isIntersecting); }).observe(document.getElementById('q-res'));
-  var how = document.querySelector('.howto'); if (how) { how.classList.add('ga-d'); document.getElementById('q-res').appendChild(how); }
   calc();
 })();
